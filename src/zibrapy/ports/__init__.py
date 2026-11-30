@@ -1,3 +1,5 @@
-from .ports import Walker, Archiver, Logger, ApiCloude, Fallback
+"""Публичные порты: импорты интерфейсов для остального кода."""
 
-__all__ = ["Walker", "Archiver", "Logger", "ApiCloude", "Fallback"] 
+from .ports import Walker, Archiver, Logger, ApiCloud, Fallback
+
+__all__ = ["Walker", "Archiver", "Logger", "ApiCloud", "Fallback"] 
