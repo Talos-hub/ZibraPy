@@ -11,16 +11,8 @@ from typing import Protocol, runtime_checkable
 class Walker(Protocol):
     """Обход директории и отбор файлов по расширениям."""
 
-    def walk(self, path_to_folder: str) -> list[str]:
+    def walk(self) -> list[str]:
         """Вернуть пути ко всем файлам в папке, включая вложенные."""
-        ...
-
-    def check_extension(self, files: list[str], ext: dict[str, bool]) -> list[str] | None:
-        """Оставить только файлы с разрешёнными расширениями.
-
-        ext — словарь вида {".txt": True, ".log": False}, где True
-        означает, что такие файлы нужно включить в результат.
-        """
         ...
 
 
@@ -29,7 +21,6 @@ class Archiver(Protocol):
     """Упаковка отобранных файлов в архив."""
 
     def start(self, paths: list[str]) -> str:
-        """Создать архив из переданных путей и вернуть путь к нему."""
         ...
 
 
@@ -38,15 +29,12 @@ class Logger(Protocol):
     """Запись сообщений о работе приложения."""
 
     def log_info(self, msg: str, *args: object) -> None:
-        """Информационное сообщение."""
         ...
 
     def log_warn(self, msg: str, *args: object) -> None:
-        """Предупреждение (работу не останавливает)."""
         ...
 
     def log_error(self, exe: BaseException, *args: object) -> None:
-        """Ошибка вместе с вызвавшим её исключением."""
         ...
 
 
