@@ -1,0 +1,1 @@
+Zibrapy is a powerful and easy-to-use CLI tool for sending your files to your Google Drive. How it works: the utility takes a path to a folder, scans the files, and adds them to an archive. After that, this archive is sent to your Google Drive.
