@@ -1,6 +1,6 @@
-"""zibrapy — утилита для отправки файлов в Google Drive."""
+"""zibrapy — a utility for sending files to Google Drive."""
 
-# Точка входа из pyproject.toml: zibrapy = "zibrapy:main"
+# Entry point defined in pyproject.toml: zibrapy = "zibrapy:main"
 def main() -> None:
-    """Запустить приложение (пока заглушка)."""
+    """Run the application (placeholder for now)."""
     print("Hello from zibrapy!")

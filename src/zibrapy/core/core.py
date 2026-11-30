@@ -26,20 +26,52 @@ class Core:
 
     def run(self) -> tuple[bool, str | None]:
         try:
-            files_path: list[str] = self.__walker.walk()
+            # Start scanning the directory
+            file_paths: list[str] = self.__walker.walk()
 
         except Exception as exc:
             self.__logger.log_error(exc)
-            return False, exc.__str__()
+            return False, str(exc)
 
-        if len(files_path) < 1:
+        if not file_paths:
             return False, "There is no one a file in the folder"
+
+        try:
+            # Archive the files
+            path_to_archive: str = self.__archiver.start(file_paths)
+
+        except Exception as exc:
+            self.__logger.log_error(exc)
+            return False, str(exc)
+
+        try:
+            if self.__api.check_ping() is not True:
+                # If the service is unavailable, preserve the archive locally
+                self.__fallback.archive_preservation(path_to_archive)
+                msg: str = (
+                    "The cloud service is temporarily unavailable, "
+                    "please try again later."
+                )
+                self.__logger.log_warn(msg)
+                return False, msg
+
+        except Exception as exc:
+            self.__logger.log_error(exc)
+            return False, str(exc)
+
+        try:
+            # Upload the archive
+            self.__api.upload_files(path_to_archive)
+
+        except Exception as exc:
+            self.__logger.log_error(exc)
+            return False, str(exc)
 
         return True, None
 
     @staticmethod
     def _require_not_none(**kwargs: object) -> None:
-        """Проверяем то, что нам не подсунули через конструктор None"""
+        # Make sure no dependency was passed as None
         missing = [name for name, value in kwargs.items() if value is None]
         if missing:
             raise ValueError(f"None values for: {', '.join(missing)}")

@@ -1,7 +1,7 @@
-"""Порты приложения — контракты, от которых зависит прикладная логика.
+"""Application ports — contracts the core logic depends on.
 
-Конкретные реализации (адаптеры) подключаются снаружи, поэтому ядро
-не зависит от файловой системы, архиватора или облачного API.
+Concrete adapters are supplied from the outside, so the core stays
+independent of the filesystem, the archiver, and the cloud API.
 """
 
 from typing import Protocol, runtime_checkable
@@ -9,16 +9,16 @@ from typing import Protocol, runtime_checkable
 
 @runtime_checkable
 class Walker(Protocol):
-    """Обход директории и отбор файлов по расширениям."""
+    """Directory traversal and file selection by extension."""
 
     def walk(self) -> list[str]:
-        """Вернуть пути ко всем файлам в папке, включая вложенные."""
+        """Return paths to all files in the folder, including nested ones."""
         ...
 
 
 @runtime_checkable
 class Archiver(Protocol):
-    """Упаковка отобранных файлов в архив."""
+    """Packing the selected files into a single archive."""
 
     def start(self, paths: list[str]) -> str:
         ...
@@ -26,7 +26,7 @@ class Archiver(Protocol):
 
 @runtime_checkable
 class Logger(Protocol):
-    """Запись сообщений о работе приложения."""
+    """Writing messages about the application's work."""
 
     def log_info(self, msg: str, *args: object) -> None:
         ...
@@ -40,25 +40,25 @@ class Logger(Protocol):
 
 @runtime_checkable
 class ApiCloud(Protocol):
-    """Взаимодействие с облачным хранилищем."""
+    """Interaction with the cloud storage."""
 
     def check_ping(self) -> bool:
-        """Проверить доступность API: True — облако доступно."""
+        """Check API availability: True means the cloud is reachable."""
         ...
 
     def upload_files(self, path_to_file: str) -> None:
-        """Загрузить один файл в облако."""
+        """Upload a single file to the cloud."""
         ...
 
 
 @runtime_checkable
 class Fallback(Protocol):
-    """Резервный сценарий, если основная загрузка не удалась."""
+    """Fallback scenario for when the main upload fails."""
 
     def archive_preservation(self, path_to_file: str) -> str:
-        """Сохранить файл локально и вернуть путь к сохранённой копии."""
+        """Save the file locally and return the path to the preserved copy."""
         ...
 
     def start(self, api: ApiCloud) -> bool:
-        """Повторить отправку через переданный API; True — успех."""
+        """Retry sending through the given API; True means success."""
         ...
